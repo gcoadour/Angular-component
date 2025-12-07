@@ -1,0 +1,8 @@
+.leaflet-routing-container {
+    display: none !important;
+}
+
+/* Customize the Leaflet Routing Machine line if needed further */
+path.leaflet-interactive {
+    stroke-linecap: round;
+}
