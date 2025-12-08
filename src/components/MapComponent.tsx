@@ -31,7 +31,7 @@ const RoutingWrapper = ({ start, end, onRouteFound }: { start: [number, number],
     return (
         <RoutingMachine
             waypoints={[L.latLng(start[0], start[1]), L.latLng(end[0], end[1])]}
-            // @ts-ignore: Custom prop for our LRM wrapper
+            // @ts-ignore
             onRouteFound={onRouteFound}
         />
     );
@@ -47,10 +47,6 @@ const MapComponent = ({ destination, onRouteFound }: MapComponentProps) => {
     const [position, setPosition] = useState<[number, number] | null>(null);
 
     useEffect(() => {
-        // We move the logic into an async function or just ensure we don't trigger cascading updates synchronously if possible
-        // But navigator.geolocation is async, so setPosition inside the callback is fine.
-        // The issue flagged by lint is likely the 'else' block which is synchronous.
-
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
@@ -62,8 +58,6 @@ const MapComponent = ({ destination, onRouteFound }: MapComponentProps) => {
                 }
             );
         } else {
-             // To avoid synchronous state update warning, we can wrap in setTimeout or just ignore if minor
-             // Better: just do it.
              setTimeout(() => setPosition([48.1351, 11.5820]), 0);
         }
     }, []);

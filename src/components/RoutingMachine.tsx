@@ -12,7 +12,7 @@ interface RoutingMachineProps {
 }
 
 const createRoutineMachineLayer = (props: RoutingMachineProps) => {
-  // @ts-ignore: L.Routing is added by leaflet-routing-machine
+  // @ts-ignore
   const instance = L.Routing.control({
     waypoints: props.waypoints,
     lineOptions: {
